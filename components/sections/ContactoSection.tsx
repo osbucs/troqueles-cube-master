@@ -1,0 +1,387 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
+});
+
+const PhoneIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <path
+      d="M3.5 3.5h4l1.5 4.2-2.4 1.6a11.5 11.5 0 004.1 4.1l1.6-2.4 4.2 1.5v4a1.2 1.2 0 01-1.2 1.2C7.3 17.7 2.3 12.7 2.3 4.7a1.2 1.2 0 011.2-1.2z"
+      stroke="#009944"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const MailIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="#009944" strokeWidth="1.5" />
+    <path d="M2.5 6.5l7.5 5 7.5-5" stroke="#009944" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const PinIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <path
+      d="M10 2a6 6 0 016 6c0 4.2-6 10-6 10S4 12.2 4 8a6 6 0 016-6z"
+      stroke="#009944"
+      strokeWidth="1.5"
+    />
+    <circle cx="10" cy="8" r="2.2" stroke="#009944" strokeWidth="1.5" />
+  </svg>
+);
+
+const ClockIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
+    <circle cx="10" cy="10" r="7.5" stroke="#009944" strokeWidth="1.5" />
+    <path d="M10 5.5v4.5l3 2.5" stroke="#009944" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export default function ContactoSection() {
+  const [form, setForm] = useState({
+    empresa: "",
+    nombre: "",
+    telefono: "",
+    email: "",
+    descripcion: "",
+    cantidad: "",
+  });
+  const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    await new Promise((r) => setTimeout(r, 900));
+    setLoading(false);
+    setSent(true);
+  };
+
+  return (
+    <section
+      id="contacto"
+      className="bg-white border-t border-[#E2E8E5]"
+      style={{ padding: "var(--section-pad) 0" }}
+    >
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
+        {/* Header */}
+        <motion.div
+          {...fadeUp(0)}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12"
+        >
+          <div className="lg:col-span-7">
+            <div className="section-label">Contacto B2B</div>
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-bold text-[#222524] leading-[1.08] tracking-[-0.03em]">
+              Solicite su <span className="text-[#009944]">presupuesto</span>
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-base text-[#5A635E] leading-relaxed">
+              Respondemos en menos de 24 horas laborables. Para pedidos
+              urgentes, contáctenos directamente por teléfono.
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Main 2-column grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Form Card */}
+          <motion.div
+            {...fadeUp(0.06)}
+            className="lg:col-span-7 rounded-3xl bg-white border border-[#E2E8E5] p-7 sm:p-10 shadow-sm"
+          >
+            {sent ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4 }}
+                className="h-full flex flex-col items-start justify-center gap-5 py-8"
+              >
+                <div className="w-14 h-14 rounded-full bg-[#E8F5EE] border-2 border-[#009944] flex items-center justify-center">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <path d="M5 12l5 5L19 7" stroke="#009944" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-[#222524] mb-2">
+                    Mensaje enviado
+                  </h3>
+                  <p className="text-base text-[#5A635E] leading-relaxed">
+                    Le responderemos en menos de 24 h laborables. Para urgencias
+                    llámenos al{" "}
+                    <a
+                      href="tel:+34953597229"
+                      className="text-[#009944] font-semibold no-underline hover:underline"
+                    >
+                      953 59 72 29
+                    </a>
+                    .
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSent(false);
+                    setForm({
+                      empresa: "",
+                      nombre: "",
+                      telefono: "",
+                      email: "",
+                      descripcion: "",
+                      cantidad: "",
+                    });
+                  }}
+                  className="btn-outline"
+                >
+                  Nuevo mensaje
+                </button>
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="empresa" className="form-label">
+                      Empresa *
+                    </label>
+                    <input
+                      id="empresa"
+                      name="empresa"
+                      type="text"
+                      required
+                      value={form.empresa}
+                      onChange={handleChange}
+                      placeholder="Nombre de su empresa"
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="nombre" className="form-label">
+                      Contacto
+                    </label>
+                    <input
+                      id="nombre"
+                      name="nombre"
+                      type="text"
+                      value={form.nombre}
+                      onChange={handleChange}
+                      placeholder="Nombre y apellidos"
+                      className="form-input"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="email" className="form-label">
+                      Email *
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="empresa@dominio.com"
+                      className="form-input"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="telefono" className="form-label">
+                      Teléfono
+                    </label>
+                    <input
+                      id="telefono"
+                      name="telefono"
+                      type="tel"
+                      value={form.telefono}
+                      onChange={handleChange}
+                      placeholder="+34 000 000 000"
+                      className="form-input"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="cantidad" className="form-label">
+                    Cantidad estimada
+                  </label>
+                  <select
+                    id="cantidad"
+                    name="cantidad"
+                    value={form.cantidad}
+                    onChange={handleChange}
+                    className="form-input cursor-pointer"
+                  >
+                    <option value="" disabled>
+                      Seleccionar volumen
+                    </option>
+                    <option value="1-10">1 – 10 unidades</option>
+                    <option value="11-50">11 – 50 unidades</option>
+                    <option value="51-200">51 – 200 unidades</option>
+                    <option value="+200">Más de 200 unidades</option>
+                    <option value="consultar">Consultar</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="descripcion" className="form-label">
+                    Descripción del pedido *
+                  </label>
+                  <textarea
+                    id="descripcion"
+                    name="descripcion"
+                    required
+                    value={form.descripcion}
+                    onChange={handleChange}
+                    placeholder="Describa el tipo de troquel, materiales, medidas, aplicación..."
+                    className="form-input form-textarea"
+                  />
+                </div>
+
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="submit"
+                    id="form-submit"
+                    disabled={loading}
+                    className="btn-primary disabled:opacity-70"
+                  >
+                    {loading ? (
+                      <>
+                        <span
+                          className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white"
+                          style={{ animation: "spin-slow 1s linear infinite" }}
+                        />
+                        Enviando…
+                      </>
+                    ) : (
+                      "Enviar solicitud →"
+                    )}
+                  </button>
+
+                  <p className="text-xs text-[#5A635E]">
+                    Sus datos se usan únicamente para responder a su consulta.
+                  </p>
+                </div>
+              </form>
+            )}
+          </motion.div>
+
+          {/* Direct Contact Info Cards */}
+          <motion.div
+            {...fadeUp(0.12)}
+            className="lg:col-span-5 rounded-3xl bg-[#F4F7F6] border border-[#E2E8E5] p-7 sm:p-9 flex flex-col justify-between gap-6"
+          >
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#009944] font-bold mb-5">
+                Datos de contacto directo
+              </div>
+
+              <div className="flex flex-col gap-3.5">
+                {[
+                  {
+                    icon: <PhoneIcon />,
+                    label: "Teléfono / Fax",
+                    value: "953 59 72 29",
+                    href: "tel:+34953597229",
+                    sub: "Lun–Vie · 08:00 – 18:00",
+                  },
+                  {
+                    icon: <MailIcon />,
+                    label: "Email",
+                    value: "info@troquelescube.com",
+                    href: "mailto:info@troquelescube.com",
+                    sub: "Respuesta < 24 h laborables",
+                  },
+                  {
+                    icon: <PinIcon />,
+                    label: "Dirección",
+                    value: "P.I. Llano Mazuelos, Manzana I, Vial D, Parcela 6",
+                    href: "https://maps.google.com/?q=Poligono+Industrial+Llano+Mazuelos+Alcala+la+Real",
+                    sub: "23680 Alcalá la Real, Jaén · España",
+                    external: true,
+                  },
+                  {
+                    icon: <ClockIcon />,
+                    label: "Horario",
+                    value: "Lun – Vie: 08:00 – 18:00",
+                    href: null,
+                    sub: "Sábados con cita previa",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-2xl bg-white border border-[#E2E8E5] p-4 flex items-center gap-4 transition-colors hover:border-[#009944]/40"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-[#E8F5EE] flex items-center justify-center shrink-0">
+                      {item.icon}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5A635E] font-semibold mb-0.5">
+                        {item.label}
+                      </div>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target={item.external ? "_blank" : undefined}
+                          rel={item.external ? "noopener noreferrer" : undefined}
+                          className="text-sm font-bold text-[#222524] hover:text-[#009944] transition-colors block break-words no-underline"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        <div className="text-sm font-bold text-[#222524]">
+                          {item.value}
+                        </div>
+                      )}
+                      {item.sub && (
+                        <div className="text-xs text-[#5A635E] mt-0.5">
+                          {item.sub}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <a
+              href="https://maps.google.com/?q=Poligono+Industrial+Llano+Mazuelos+Alcala+la+Real"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl bg-[#E8F5EE] border border-[#009944]/25 hover:border-[#009944] p-5 flex items-center justify-between gap-4 transition-all no-underline"
+            >
+              <div>
+                <div className="text-sm font-bold text-[#0A873E] mb-0.5">
+                  Ver ubicación en Google Maps
+                </div>
+                <div className="text-xs font-mono text-[#5A635E]">
+                  P.I. Llano Mazuelos · Alcalá la Real
+                </div>
+              </div>
+              <span className="w-9 h-9 rounded-full bg-[#009944] text-white flex items-center justify-center shrink-0">
+                →
+              </span>
+            </a>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
