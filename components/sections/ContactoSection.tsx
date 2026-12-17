@@ -76,23 +76,23 @@ export default function ContactoSection() {
   return (
     <section
       id="contacto"
-      className="bg-white border-t border-[#E2E8E5]"
+      className="bg-[#ECE5D8] border-t border-[#DED6C6]"
       style={{ padding: "var(--section-pad) 0" }}
     >
       <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
         {/* Header */}
         <motion.div
           {...fadeUp(0)}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-14"
         >
           <div className="lg:col-span-7">
             <div className="section-label">Contacto B2B</div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-bold text-[#222524] leading-[1.08] tracking-[-0.03em]">
-              Solicite su <span className="text-[#009944]">presupuesto</span>
+            <h2 className="section-title text-3xl sm:text-4xl lg:text-[3.1rem] text-[#1D2220]">
+              SOLICITE SU <span className="text-[#009944]">PRESUPUESTO</span>
             </h2>
           </div>
-          <div className="lg:col-span-5">
-            <p className="text-base text-[#5A635E] leading-relaxed">
+          <div className="lg:col-span-5 lg:border-l lg:border-[#C9BFA9] lg:pl-8">
+            <p className="editorial-lead">
               Respondemos en menos de 24 horas laborables. Para pedidos
               urgentes, contáctenos directamente por teléfono.
             </p>
@@ -104,7 +104,7 @@ export default function ContactoSection() {
           {/* Form Card */}
           <motion.div
             {...fadeUp(0.06)}
-            className="lg:col-span-7 rounded-3xl bg-white border border-[#E2E8E5] p-7 sm:p-10 shadow-sm"
+            className="lg:col-span-7 elevated-panel p-7 sm:p-10"
           >
             {sent ? (
               <motion.div
@@ -119,10 +119,10 @@ export default function ContactoSection() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-[#222524] mb-2">
-                    Mensaje enviado
+                  <h3 className="text-2xl font-extrabold uppercase text-[#1D2220] mb-2">
+                    MENSAJE ENVIADO
                   </h3>
-                  <p className="text-base text-[#5A635E] leading-relaxed">
+                  <p className="text-base text-[#4F5853] leading-relaxed">
                     Le responderemos en menos de 24 h laborables. Para urgencias
                     llámenos al{" "}
                     <a
@@ -275,7 +275,7 @@ export default function ContactoSection() {
                     )}
                   </button>
 
-                  <p className="text-xs text-[#5A635E]">
+                  <p className="text-xs text-[#4F5853]">
                     Sus datos se usan únicamente para responder a su consulta.
                   </p>
                 </div>
@@ -286,7 +286,7 @@ export default function ContactoSection() {
           {/* Direct Contact Info Cards */}
           <motion.div
             {...fadeUp(0.12)}
-            className="lg:col-span-5 rounded-3xl bg-[#F4F7F6] border border-[#E2E8E5] p-7 sm:p-9 flex flex-col justify-between gap-6"
+            className="lg:col-span-5 rounded-3xl bg-[#FAF7F1] border border-[#DED6C6] p-7 sm:p-9 flex flex-col justify-between gap-6 shadow-[0_20px_44px_-18px_rgba(29,34,32,0.14),0_6px_18px_-6px_rgba(29,34,32,0.07)]"
           >
             <div>
               <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#009944] font-bold mb-5">
@@ -327,13 +327,13 @@ export default function ContactoSection() {
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-2xl bg-white border border-[#E2E8E5] p-4 flex items-center gap-4 transition-colors hover:border-[#009944]/40"
+                    className="rounded-2xl bg-[#FFFDF9] border border-[#DED6C6] p-4 flex items-center gap-4 shadow-[0_8px_18px_-10px_rgba(29,34,32,0.12)] transition-all hover:border-[#009944]/45 hover:-translate-y-0.5"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-[#E8F5EE] flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-xl bg-[#E6F4EC] flex items-center justify-center shrink-0">
                       {item.icon}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5A635E] font-semibold mb-0.5">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4F5853] font-bold mb-0.5">
                         {item.label}
                       </div>
                       {item.href ? (
@@ -341,17 +341,17 @@ export default function ContactoSection() {
                           href={item.href}
                           target={item.external ? "_blank" : undefined}
                           rel={item.external ? "noopener noreferrer" : undefined}
-                          className="text-sm font-bold text-[#222524] hover:text-[#009944] transition-colors block break-words no-underline"
+                          className="text-sm font-bold text-[#1D2220] hover:text-[#009944] transition-colors block break-words no-underline"
                         >
                           {item.value}
                         </a>
                       ) : (
-                        <div className="text-sm font-bold text-[#222524]">
+                        <div className="text-sm font-bold text-[#1D2220]">
                           {item.value}
                         </div>
                       )}
                       {item.sub && (
-                        <div className="text-xs text-[#5A635E] mt-0.5">
+                        <div className="text-xs text-[#4F5853] mt-0.5">
                           {item.sub}
                         </div>
                       )}
@@ -365,17 +365,17 @@ export default function ContactoSection() {
               href="https://maps.google.com/?q=Poligono+Industrial+Llano+Mazuelos+Alcala+la+Real"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-2xl bg-[#E8F5EE] border border-[#009944]/25 hover:border-[#009944] p-5 flex items-center justify-between gap-4 transition-all no-underline"
+              className="rounded-2xl bg-[#E6F4EC] border border-[#009944]/30 hover:border-[#009944] p-5 flex items-center justify-between gap-4 shadow-[0_10px_24px_-12px_rgba(0,153,68,0.28)] transition-all hover:-translate-y-0.5 no-underline"
             >
               <div>
-                <div className="text-sm font-bold text-[#0A873E] mb-0.5">
-                  Ver ubicación en Google Maps
+                <div className="text-sm font-extrabold uppercase text-[#0A873E] mb-0.5">
+                  VER UBICACIÓN EN GOOGLE MAPS
                 </div>
-                <div className="text-xs font-mono text-[#5A635E]">
+                <div className="text-xs font-mono text-[#4F5853]">
                   P.I. Llano Mazuelos · Alcalá la Real
                 </div>
               </div>
-              <span className="w-9 h-9 rounded-full bg-[#009944] text-white flex items-center justify-center shrink-0">
+              <span className="w-9 h-9 rounded-full bg-[#009944] text-white flex items-center justify-center shrink-0 shadow-sm">
                 →
               </span>
             </a>

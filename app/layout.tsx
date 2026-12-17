@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, Space_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 
@@ -19,12 +19,12 @@ const spaceGrotesk = Space_Grotesk({
   preload: true,
 });
 
-const spaceMono = Space_Mono({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["500", "600", "700"],
   variable: "--font-mono-var",
   display: "swap",
-  preload: false,
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -54,9 +54,9 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable}`}
     >
-      <body className="bg-white text-[#222524] antialiased">
+      <body className="bg-[#F4EFE6] text-[#1D2220] antialiased">
         <Navbar />
         <main>{children}</main>
       </body>

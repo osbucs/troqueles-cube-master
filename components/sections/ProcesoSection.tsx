@@ -6,7 +6,7 @@ const steps = [
   {
     num: "01",
     phase: "Diseño",
-    title: "Diseño & Archivo Digital",
+    title: "DISEÑO & ARCHIVO DIGITAL",
     desc: "Recibimos el archivo técnico del cliente (PDF, AI, DXF) o diseñamos la geometría desde cero con nuestro equipo CAD/CAM.",
     detail: "CAD/CAM · DXF · PDF",
     icon: (
@@ -19,7 +19,7 @@ const steps = [
   {
     num: "02",
     phase: "Fabricación",
-    title: "Corte Láser CNC",
+    title: "CORTE LÁSER CNC",
     desc: "Ranuras de precisión en la base de abedul premium mediante maquinaria CNC controlada por ordenador. Tolerancia ±0.03 mm.",
     detail: "Abedul FSC · Láser CNC",
     icon: (
@@ -31,7 +31,7 @@ const steps = [
   {
     num: "03",
     phase: "Ensamblaje",
-    title: "Flejes y Gomas",
+    title: "FLEJES Y GOMAS",
     desc: "Inserción manual de flejes de acero endurecido y pegado de gomas técnicas de expulsión. Control de calidad en cada unidad.",
     detail: "Acero · Goma Shore A",
     icon: (
@@ -44,7 +44,7 @@ const steps = [
   {
     num: "04",
     phase: "Entrega",
-    title: "Control & Transporte",
+    title: "CONTROL & TRANSPORTE",
     desc: "Verificación dimensional final y embalaje protegido para transporte. Entrega en 48 h a toda la península.",
     detail: "48 h · Toda España",
     icon: (
@@ -61,7 +61,7 @@ export default function ProcesoSection() {
   return (
     <section
       id="proceso"
-      className="bg-white border-t border-[#E2E8E5]"
+      className="bg-[#F4EFE6] border-t border-[#DED6C6]"
       style={{ padding: "var(--section-pad) 0" }}
     >
       <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
@@ -75,15 +75,15 @@ export default function ProcesoSection() {
         >
           <div className="lg:col-span-7">
             <div className="section-label">Proceso de Fabricación</div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-bold text-[#222524] leading-[1.08] tracking-[-0.03em]">
-              Del diseño a <span className="text-[#009944]">la entrega</span>
+            <h2 className="section-title text-3xl sm:text-4xl lg:text-[3.1rem] text-[#1D2220]">
+              DEL DISEÑO A <span className="text-[#009944]">LA ENTREGA</span>
             </h2>
           </div>
-          <div className="lg:col-span-5">
-            <p className="text-base text-[#5A635E] leading-relaxed">
+          <div className="lg:col-span-5 lg:border-l lg:border-[#DED6C6] lg:pl-8">
+            <p className="editorial-lead">
               Cuatro etapas que garantizan que cada troquel llega a su destino
-              con la precisión, calidad y puntualidad que su línea de producción
-              necesita.
+              con la precisión, calidad y puntualidad que su línea de
+              producción necesita.
             </p>
           </div>
         </motion.div>
@@ -93,9 +93,9 @@ export default function ProcesoSection() {
           {/* Horizontal connector line behind icons on desktop */}
           <div
             aria-hidden
-            className="hidden lg:block absolute top-14 left-[12.5%] right-[12.5%] h-[2px] bg-[#E2E8E5]"
+            className="hidden lg:block absolute top-14 left-[12.5%] right-[12.5%] h-[2px] bg-[#DED6C6]"
           >
-            <div className="h-full w-full bg-gradient-to-r from-[#009944] via-[#009944] to-[#0A873E] opacity-70" />
+            <div className="h-full w-full bg-gradient-to-r from-[#009944] via-[#009944] to-[#0A873E] opacity-75" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
@@ -110,30 +110,30 @@ export default function ProcesoSection() {
                   delay: i * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="rounded-3xl bg-[#F4F7F6] border border-[#E2E8E5] p-7 flex flex-col justify-between transition-all hover:border-[#009944]/40 hover:bg-white hover:shadow-lg"
+                className="corporate-card p-7 flex flex-col justify-between"
               >
                 <div>
                   {/* Circular Green Icon + Step Number */}
                   <div className="flex items-center justify-between gap-4 mb-6">
-                    <div className="w-14 h-14 rounded-full bg-[#009944] text-white flex items-center justify-center shadow-md ring-4 ring-white">
+                    <div className="w-14 h-14 rounded-full bg-[#009944] text-white flex items-center justify-center shadow-[0_10px_20px_-6px_rgba(0,153,68,0.5)] ring-4 ring-[#FFFDF9]">
                       {step.icon}
                     </div>
-                    <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#E8F5EE] text-[#0A873E]">
+                    <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#E6F4EC] text-[#0A873E]">
                       {step.num} · {step.phase}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-[#222524] mb-3">
+                  <h3 className="text-lg font-extrabold uppercase text-[#1D2220] mb-3 leading-snug">
                     {step.title}
                   </h3>
 
-                  <p className="text-sm text-[#5A635E] leading-relaxed mb-6">
+                  <p className="text-sm text-[#4F5853] leading-[1.7] mb-6 text-pretty">
                     {step.desc}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#E2E8E5] flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0A873E]">
+                <div className="pt-4 border-t border-[#EAE3D5] flex items-center justify-between">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#0A873E]">
                     {step.detail}
                   </span>
                   {i < steps.length - 1 && (
@@ -153,13 +153,13 @@ export default function ProcesoSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-12 rounded-3xl bg-[#0B2B1C] text-white p-7 sm:p-10 flex flex-wrap items-center justify-between gap-6 shadow-xl"
+          className="mt-12 rounded-3xl bg-[#0B2B1C] text-white p-7 sm:p-10 flex flex-wrap items-center justify-between gap-6 shadow-[0_28px_56px_-18px_rgba(11,43,28,0.45)] border border-white/10"
         >
           <div>
-            <h3 className="text-xl sm:text-2xl font-bold text-white mb-1">
-              ¿Listo para su próximo pedido?
+            <h3 className="text-xl sm:text-2xl font-extrabold uppercase text-white mb-1.5">
+              ¿LISTO PARA SU PRÓXIMO PEDIDO?
             </h3>
-            <p className="text-sm text-white/75">
+            <p className="text-sm text-white/80">
               Entrega estándar en 48 h · Respuesta en menos de 24 h
             </p>
           </div>

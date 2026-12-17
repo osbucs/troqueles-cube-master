@@ -116,7 +116,7 @@ export default function ProductosSection() {
   return (
     <section
       id="productos"
-      className="bg-white"
+      className="bg-[#F4EFE6]"
       style={{ padding: "var(--section-pad) 0" }}
     >
       <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
@@ -126,21 +126,21 @@ export default function ProductosSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.65 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-10"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12"
         >
           <div className="lg:col-span-7">
             <div className="section-label" id="materiales">
               Gama de Productos
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-bold text-[#222524] leading-[1.08] tracking-[-0.03em]">
-              Nuestros <span className="text-[#009944]">Productos</span>
+            <h2 className="section-title text-3xl sm:text-4xl lg:text-[3.1rem] text-[#1D2220]">
+              NUESTROS <span className="text-[#009944]">PRODUCTOS</span>
             </h2>
           </div>
-          <div className="lg:col-span-5">
-            <p className="text-base text-[#5A635E] leading-relaxed">
+          <div className="lg:col-span-5 lg:border-l lg:border-[#DED6C6] lg:pl-8">
+            <p className="editorial-lead">
               Trabajamos los troqueles planos dirigidos a la industria del
-              cartón, imprentas, etiqueteras y afines. Cada componente, de máxima
-              calidad.
+              cartón, imprentas, etiqueteras y afines. Cada componente, de
+              máxima calidad.
             </p>
           </div>
         </motion.div>
@@ -154,10 +154,10 @@ export default function ProductosSection() {
                 key={m.id}
                 id={`tab-${m.id}`}
                 onClick={() => setActive(i)}
-                className={`inline-flex items-center gap-3 px-5 py-3 rounded-full text-sm font-semibold whitespace-nowrap transition-all cursor-pointer border ${
+                className={`inline-flex items-center gap-3 px-5 py-3 rounded-full text-xs uppercase tracking-[0.06em] font-bold whitespace-nowrap transition-all cursor-pointer border ${
                   isSelected
-                    ? "bg-[#009944] border-[#009944] text-white shadow-sm"
-                    : "bg-[#F4F7F6] border-[#E2E8E5] text-[#5A635E] hover:text-[#222524] hover:border-[#009944]/40"
+                    ? "bg-[#009944] border-[#009944] text-white shadow-[0_10px_22px_-8px_rgba(0,153,68,0.45)]"
+                    : "bg-[#FFFDF9] border-[#DED6C6] text-[#4F5853] hover:text-[#1D2220] hover:border-[#009944]/40 shadow-xs"
                 }`}
               >
                 {m.icon}
@@ -166,7 +166,7 @@ export default function ProductosSection() {
                   className={`font-mono text-[10px] px-2 py-0.5 rounded-full ${
                     isSelected
                       ? "bg-white/20 text-white"
-                      : "bg-white text-[#0A873E] border border-[#E2E8E5]"
+                      : "bg-[#FAF7F1] text-[#0A873E] border border-[#DED6C6]"
                   }`}
                 >
                   {m.code}
@@ -184,81 +184,86 @@ export default function ProductosSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch"
           >
-            {/* Left: 3D Viewport + Overview */}
-            <div className="lg:col-span-6">
-              <div className="relative w-full aspect-[4/3] rounded-3xl border border-[#E2E8E5] bg-gradient-to-br from-[#F4F7F6] to-[#E8F5EE]/50 overflow-hidden mb-6">
-                <div className="absolute top-4 left-5 z-10 inline-flex items-center gap-2 rounded-full bg-white/90 border border-[#E2E8E5] px-3 py-1 font-mono text-[10px] font-bold text-[#0A873E]">
+            {/* Left: Elevated 3D Studio Viewport Card */}
+            <div className="lg:col-span-5 elevated-panel overflow-hidden flex flex-col justify-between bg-gradient-to-br from-[#FFFDF9] to-[#E6F4EC]/50">
+              <div className="px-6 py-4 bg-[#FAF7F1]/90 border-b border-[#DED6C6] flex items-center justify-between gap-3">
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0A873E]">
                   <span
-                    className="w-2 h-2 rounded-full"
+                    className="w-2.5 h-2.5 rounded-full"
                     style={{ background: mat.accentColor }}
                   />
-                  {mat.code} · VISTA 3D
+                  {mat.code} · VISTA 3D INTERACTIVA
                 </div>
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#4F5853]">
+                  PBR STUDIO
+                </span>
+              </div>
 
+              <div className="relative flex-1 min-h-[320px] sm:min-h-[380px] w-full">
                 <div className="absolute inset-0">{mat.model}</div>
               </div>
 
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#E8F5EE] text-[#0A873E] font-mono text-[11px] font-bold uppercase tracking-[0.12em] mb-4">
-                {mat.icon}
-                <span>
-                  {mat.code} / {mat.label}
-                </span>
+              <div className="px-6 py-4 bg-[#FAF7F1]/90 border-t border-[#DED6C6] flex items-center justify-between gap-3 text-xs font-mono text-[#4F5853]">
+                <span>Tolerancia de fabricación: <strong className="text-[#1D2220]">±0.03 mm</strong></span>
+                <span className="text-[#0A873E] font-bold">{mat.label}</span>
               </div>
-
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#222524] mb-3">
-                {mat.headline}
-              </h3>
-
-              <p className="text-sm sm:text-base text-[#5A635E] leading-relaxed mb-6">
-                {mat.description}
-              </p>
-
-              <a href="#contacto" className="btn-primary" id={`cta-${mat.id}`}>
-                Solicitar muestra →
-              </a>
             </div>
 
-            {/* Right: Clean Technical Spec Sheet */}
-            <div className="lg:col-span-6 rounded-3xl border border-[#E2E8E5] bg-[#F8FAF9] p-7 sm:p-9">
-              <div className="flex items-center justify-between gap-4 pb-5 mb-4 border-b border-[#E2E8E5]">
-                <div className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#222524]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#009944]" />
-                  Ficha Técnica — {mat.code}
-                </div>
-                <span className="font-mono text-[11px] text-[#0A873E] bg-[#E8F5EE] px-3 py-1 rounded-full font-semibold">
-                  {mat.label}
-                </span>
-              </div>
-
-              <div className="divide-y divide-[#E2E8E5]">
-                {mat.specs.map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start"
-                  >
-                    <span className="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#5A635E] pt-1 font-semibold">
-                      {spec.label}
+            {/* Right: Unified Product Overview + Technical Spec Sheet + CTA */}
+            <div className="lg:col-span-7 elevated-panel p-7 sm:p-9 flex flex-col justify-between gap-7">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#E6F4EC] border border-[#009944]/20 text-[#0A873E] font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+                    {mat.icon}
+                    <span>
+                      {mat.code} / {mat.label}
                     </span>
-                    <div className="sm:col-span-9 flex flex-wrap gap-2">
-                      {spec.values.map((v) => (
-                        <span
-                          key={v}
-                          className="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-[#E2E8E5] text-[#222524]"
-                        >
-                          {v}
-                        </span>
-                      ))}
-                    </div>
                   </div>
-                ))}
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#4F5853]">
+                    Ficha Técnica Oficial
+                  </span>
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-extrabold uppercase text-[#1D2220] mb-3 leading-tight">
+                  {mat.headline}
+                </h3>
+
+                <p className="text-sm sm:text-base text-[#4F5853] leading-[1.72] max-w-[58ch] mb-7 text-pretty">
+                  {mat.description}
+                </p>
+
+                {/* Inset Spec Table */}
+                <div className="rounded-2xl bg-[#FAF7F1] border border-[#DED6C6] px-5 sm:px-6 divide-y divide-[#EAE3D5]">
+                  {mat.specs.map((spec) => (
+                    <div
+                      key={spec.label}
+                      className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center"
+                    >
+                      <span className="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#4F5853] font-bold">
+                        {spec.label}
+                      </span>
+                      <div className="sm:col-span-9 flex flex-wrap gap-2">
+                        {spec.values.map((v) => (
+                          <span
+                            key={v}
+                            className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FFFDF9] border border-[#DED6C6] text-[#1D2220]"
+                          >
+                            {v}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-[#E2E8E5] flex items-center justify-between gap-4 flex-wrap">
-                <span className="text-xs text-[#5A635E]">
-                  Calibrado bajo tolerancia <strong className="text-[#222524]">±0.03 mm</strong>
-                </span>
+              {/* Action Footer */}
+              <div className="pt-5 border-t border-[#EAE3D5] flex flex-wrap items-center justify-between gap-4">
+                <a href="#contacto" className="btn-primary" id={`cta-${mat.id}`}>
+                  Solicitar muestra →
+                </a>
                 <a
                   href="#contacto"
                   className="text-xs font-mono uppercase tracking-[0.12em] font-bold text-[#009944] hover:text-[#0A873E] no-underline"

@@ -13,16 +13,16 @@ function SpainMapSVG() {
     >
       <path
         d="M 60 10 L 90 8 L 120 12 L 150 8 L 180 14 L 210 10 L 235 18 L 248 30 L 252 48 L 258 62 L 255 78 L 248 90 L 252 105 L 248 120 L 238 135 L 225 148 L 210 158 L 195 168 L 178 175 L 160 180 L 142 182 L 125 180 L 110 174 L 95 165 L 78 155 L 62 142 L 48 128 L 38 115 L 30 100 L 28 85 L 32 70 L 38 56 L 42 42 L 48 28 L 60 10 Z"
-        stroke="#CCD6D1"
+        stroke="#C9BFA9"
         strokeWidth="1.5"
-        fill="#FFFFFF"
+        fill="#FFFDF9"
         strokeLinejoin="round"
       />
       <path
         d="M 60 10 L 48 28 L 42 42 L 38 56 L 32 70 L 28 85 L 30 100 L 38 115 L 48 128 L 62 142 L 72 136 L 68 120 L 64 105 L 60 88 L 56 72 L 54 56 L 58 40 L 60 24 Z"
-        stroke="#E2E8E5"
+        stroke="#DED6C6"
         strokeWidth="1"
-        fill="#F8FAF9"
+        fill="#F4EFE6"
       />
 
       <circle cx="148" cy="134" r="11" fill="rgba(0,153,68,0.14)" />
@@ -35,7 +35,7 @@ function SpainMapSVG() {
         fontSize="7"
         fontWeight="700"
         fill="#0A873E"
-        fontFamily="'Space Mono', monospace"
+        fontFamily="var(--font-mono)"
         letterSpacing="0.06em"
       >
         Alcalá la Real
@@ -45,7 +45,7 @@ function SpainMapSVG() {
         y="141"
         fontSize="5.5"
         fill="#5A635E"
-        fontFamily="'Space Mono', monospace"
+        fontFamily="var(--font-mono)"
         letterSpacing="0.05em"
       >
         Jaén · España
@@ -82,7 +82,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#F4F7F6] border-t border-[#E2E8E5] relative">
+    <footer className="bg-[#FAF7F1] border-t border-[#DED6C6] relative">
       {/* Top corporate green accent line */}
       <div
         aria-hidden
@@ -90,7 +90,7 @@ export default function Footer() {
       />
 
       <div className="max-w-[1360px] mx-auto px-6 lg:px-10 pt-16 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#E2E8E5]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#DED6C6]">
           {/* Brand column */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             <a href="#inicio" className="inline-block w-fit">

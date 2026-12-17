@@ -140,12 +140,12 @@ export default function HeroSection() {
               TROQUELES CUBE S.L.L. — ALCALÁ LA REAL
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.035em] leading-[1.03] text-white mb-5">
-              Precisión en{" "}
-              <span className="text-[#6EE7A0]">Troquelado Plano</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold uppercase tracking-[-0.025em] leading-[1.01] text-white mb-5 drop-shadow-sm">
+              PRECISIÓN EN{" "}
+              <span className="text-[#6EE7A0] block sm:inline">TROQUELADO PLANO</span>
             </h1>
 
-            <p className="text-base text-white/80 leading-relaxed max-w-lg mb-8">
+            <p className="text-base text-white/85 leading-[1.75] max-w-[46ch] mb-8 text-pretty">
               Cubrimos toda la etapa de fabricación, desde el diseño y pedido
               hasta el transporte. Especialistas en la industria del cartón,
               imprentas y etiqueteras.
@@ -155,7 +155,7 @@ export default function HeroSection() {
               <a
                 href="#contacto"
                 id="hero-cta-primary"
-                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-white text-[#0B2B1C] hover:bg-[#E8F5EE] font-semibold text-sm px-7 py-3.5 transition-all shadow-lg hover:-translate-y-0.5 w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FAF7F1] text-[#0B2B1C] hover:bg-[#E6F4EC] font-bold uppercase tracking-[0.04em] text-xs px-7 py-3.5 transition-all shadow-[0_14px_28px_-8px_rgba(0,0,0,0.45)] hover:-translate-y-0.5 w-full sm:w-auto"
               >
                 <span>Solicitar Presupuesto</span>
                 <span aria-hidden>→</span>
@@ -193,9 +193,9 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="rounded-3xl border border-white/20 bg-white shadow-2xl overflow-hidden text-[#222524]">
+            <div className="rounded-3xl border border-white/25 bg-[#FFFDF9] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.55)] overflow-hidden text-[#1D2220]">
               {/* Viewport Header */}
-              <div className="px-5 py-3.5 bg-[#F8FAF9] border-b border-[#E2E8E5] flex flex-wrap items-center justify-between gap-3">
+              <div className="px-5 py-3.5 bg-[#FAF7F1] border-b border-[#DED6C6] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#009944]" />
                   <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#222524]">
@@ -231,10 +231,10 @@ export default function HeroSection() {
 
               {/* Neutral Studio 3D Canvas (matching reference studio grid) */}
               <div
-                className="relative h-[360px] sm:h-[420px] lg:h-[440px] w-full bg-[#F4F7F6]"
+                className="relative h-[360px] sm:h-[420px] lg:h-[440px] w-full bg-[#F4EFE6]"
                 style={{
                   backgroundImage:
-                    "linear-gradient(rgba(11,43,28,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(11,43,28,0.045) 1px, transparent 1px)",
+                    "linear-gradient(rgba(11,43,28,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(11,43,28,0.05) 1px, transparent 1px)",
                   backgroundSize: "48px 48px",
                 }}
               >
@@ -256,7 +256,7 @@ export default function HeroSection() {
               </div>
 
               {/* Interactive Layer Stepper + Scrubber */}
-              <div className="px-5 py-3.5 bg-[#F8FAF9] border-t border-[#E2E8E5] flex flex-col gap-3">
+              <div className="px-5 py-3.5 bg-[#FAF7F1] border-t border-[#DED6C6] flex flex-col gap-3">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {LAYER_STAGES.map((stage, idx) => {
                     const isActive = activeStageIndex === idx;

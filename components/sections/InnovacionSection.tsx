@@ -132,16 +132,16 @@ export default function InnovacionSection() {
             <div className="section-label section-label--light">
               Tecnología e Innovación CNC
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-bold text-white leading-[1.08] tracking-[-0.03em]">
-              Proceso técnico{" "}
-              <span className="text-[#6EE7A0] font-normal block sm:inline">
-                de última generación
+            <h2 className="section-title text-3xl sm:text-4xl lg:text-[3.1rem] text-white">
+              PROCESO TÉCNICO{" "}
+              <span className="text-[#6EE7A0] block sm:inline">
+                DE ÚLTIMA GENERACIÓN
               </span>
             </h2>
           </motion.div>
 
-          <motion.div {...fadeUp(0.1)} className="lg:col-span-5 flex flex-col items-start gap-5">
-            <p className="text-base text-white/75 leading-relaxed">
+          <motion.div {...fadeUp(0.1)} className="lg:col-span-5 flex flex-col items-start gap-5 lg:border-l lg:border-white/15 lg:pl-8">
+            <p className="text-base text-white/80 leading-[1.72] max-w-[48ch] text-pretty">
               Cada troquel nace de un proceso estrictamente controlado. Desde el
               archivo digital hasta el ensamblaje manual de flejes y gomas, cada
               etapa garantiza la precisión que la industria del packaging exige.
@@ -305,10 +305,10 @@ export default function InnovacionSection() {
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6EE7A0] font-bold block mb-3">
                 Módulo de Operación CNC
               </span>
-              <h3 className="text-2xl font-bold text-white leading-snug mb-4">
-                Corte por Láser de Alta Velocidad
+              <h3 className="text-2xl font-extrabold uppercase text-white leading-snug mb-4">
+                CORTE POR LÁSER DE ALTA VELOCIDAD
               </h3>
-              <p className="text-sm text-white/75 leading-relaxed mb-6">
+              <p className="text-sm text-white/80 leading-[1.72] mb-6 text-pretty">
                 Monitoreo en tiempo real del proceso de corte CNC láser sobre
                 madera de abedul de 18 mm. Este sistema asegura ranuras
                 microscópicas perfectas para que los flejes de acero queden firme
@@ -362,21 +362,21 @@ export default function InnovacionSection() {
             <motion.div
               key={tech.code}
               {...fadeUp(i * 0.06)}
-              className="rounded-2xl border border-white/12 bg-[#103825]/60 p-6 flex flex-col justify-between transition-colors hover:border-[#009944]"
+              className="rounded-2xl border border-white/15 bg-[#103825]/80 p-6 flex flex-col justify-between shadow-[0_18px_36px_-14px_rgba(0,0,0,0.45)] transition-all hover:border-[#009944] hover:-translate-y-1"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#6EE7A0]">
                     {tech.code}
                   </span>
-                  <span className="font-display text-2xl font-bold text-white/20">
+                  <span className="font-display text-2xl font-bold text-white/25">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-white mb-2.5">
+                <h3 className="text-lg font-extrabold uppercase text-white mb-2.5">
                   {tech.title}
                 </h3>
-                <p className="text-sm text-white/70 leading-relaxed mb-5">
+                <p className="text-sm text-white/75 leading-[1.68] mb-5 text-pretty">
                   {tech.desc}
                 </p>
               </div>

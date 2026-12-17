@@ -60,8 +60,8 @@ export default function Navbar() {
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md border-b border-[#E2E8E5] shadow-[0_6px_24px_-12px_rgba(11,43,28,0.12)]"
-            : "bg-white/98 border-b border-[#E2E8E5]"
+            ? "bg-[#FAF7F1]/95 backdrop-blur-md border-b border-[#DED6C6] shadow-[0_10px_28px_-12px_rgba(11,43,28,0.18)]"
+            : "bg-[#FAF7F1]/98 border-b border-[#DED6C6]"
         }`}
       >
         <div className="max-w-[1360px] mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between gap-6">
@@ -91,10 +91,10 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => handleLink(link.href)}
-                  className={`relative px-3.5 py-2 text-[13px] font-semibold tracking-[0.02em] rounded-full transition-colors ${
+                  className={`relative px-3.5 py-2 text-[12px] font-bold uppercase tracking-[0.06em] rounded-full transition-colors ${
                     isActive
-                      ? "text-[#009944] bg-[#E8F5EE]"
-                      : "text-[#5A635E] hover:text-[#222524] hover:bg-[#F4F7F6]"
+                      ? "text-[#009944] bg-[#E6F4EC] shadow-xs"
+                      : "text-[#4F5853] hover:text-[#1D2220] hover:bg-[#ECE5D8]/70"
                   }`}
                 >
                   {link.label}
@@ -108,7 +108,7 @@ export default function Navbar() {
             <a
               href="#contacto"
               onClick={() => handleLink("#contacto")}
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#009944] hover:bg-[#0A873E] text-white text-[13px] font-semibold px-5 py-2.5 transition-all shadow-sm hover:shadow-md"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#009944] hover:bg-[#0A873E] text-white text-[12px] font-bold uppercase tracking-[0.05em] px-5 py-2.5 transition-all shadow-md hover:shadow-lg"
             >
               <span>Solicitar Presupuesto</span>
               <span aria-hidden>→</span>
@@ -119,7 +119,7 @@ export default function Navbar() {
               aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="lg:hidden flex flex-col justify-center items-center w-10 h-10 rounded-full border border-[#E2E8E5] bg-[#F4F7F6] gap-1.5 cursor-pointer"
+              className="lg:hidden flex flex-col justify-center items-center w-10 h-10 rounded-full border border-[#DED6C6] bg-[#F4EFE6] gap-1.5 cursor-pointer shadow-xs"
             >
               {[0, 1, 2].map((i) => (
                 <span
@@ -154,7 +154,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 bg-white/98 backdrop-blur-lg pt-24 pb-8 px-6 flex flex-col justify-between overflow-y-auto"
+            className="fixed inset-0 z-40 bg-[#FAF7F1]/98 backdrop-blur-lg pt-24 pb-8 px-6 flex flex-col justify-between overflow-y-auto"
           >
             <div className="flex flex-col gap-2">
               {NAV_LINKS.map((link, i) => {

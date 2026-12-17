@@ -2,7 +2,7 @@
 
 /* ═══════════════════════════════════════════════════════════════════════
    TAILWIND V4 THEME TOKENS — TROQUELES CUBE S.L.L.
-   Estética: Clean Corporate & Industrial (Luminosa + Verde Corporativo)
+   Estética: Editorial Industrial Cream + Verde Corporativo + Elevación Táctil
    ═══════════════════════════════════════════════════════════════════════ */
 @theme {
   --color-brand: #009944;
@@ -10,32 +10,34 @@
   --color-brand-deep: #0B2B1C;
   --color-brand-forest: #103825;
   --color-brand-cnc: #0E2419;
-  --color-brand-mint: #E8F5EE;
+  --color-brand-mint: #E6F4EC;
 
-  --color-surface: #FFFFFF;
-  --color-surface-ice: #F4F7F6;
-  --color-surface-soft: #F8FAF9;
+  /* Warm Cream / Alabaster Surfaces */
+  --color-surface-cream: #F4EFE6;
+  --color-surface-cream-deep: #ECE5D8;
+  --color-surface-ivory: #FFFDF9;
+  --color-surface-soft: #FAF7F1;
 
-  --color-ink: #222524;
-  --color-slate: #5A635E;
+  --color-ink: #1D2220;
+  --color-slate: #4F5853;
   --color-kraft: #C49A6C;
-  --color-border-clean: #E2E8E5;
+  --color-border-warm: #DED6C6;
 
   --font-sans: var(--font-inter), "Inter", sans-serif;
   --font-display: var(--font-space), "Space Grotesk", sans-serif;
-  --font-mono: var(--font-mono-var), "Space Mono", monospace;
+  --font-mono: var(--font-mono-var), "IBM Plex Sans", sans-serif;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
    CSS CUSTOM PROPERTIES
    ═══════════════════════════════════════════════════════════════════════ */
 :root {
-  /* ── Light Corporate Surfaces (70%) ── */
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F4F7F6;
-  --bg-soft: #F8FAF9;
-  --bg-card: #FFFFFF;
-  --bg-card-ice: #F4F7F6;
+  /* ── Warm Cream Corporate Surfaces (70%) ── */
+  --bg-primary: #F4EFE6;
+  --bg-secondary: #ECE5D8;
+  --bg-soft: #FAF7F1;
+  --bg-card: #FFFDF9;
+  --bg-card-ice: #FAF7F1;
 
   /* ── Dark Contrast Surfaces (Hero & CNC) ── */
   --bg-deep: #0B2B1C;
@@ -45,26 +47,26 @@
   /* ── Brand Corporate Green (20%) ── */
   --green: #009944;
   --green-dark: #0A873E;
-  --green-mint: #E8F5EE;
+  --green-mint: #E6F4EC;
   --green-dim: rgba(0, 153, 68, 0.10);
-  --green-border: rgba(0, 153, 68, 0.24);
+  --green-border: rgba(0, 153, 68, 0.28);
   --green-glow: rgba(0, 153, 68, 0.18);
 
   /* ── Neutrals & Text (10%) ── */
-  --ink: #222524;
-  --slate: #5A635E;
-  --slate-muted: #75807A;
+  --ink: #1D2220;
+  --slate: #4F5853;
+  --slate-muted: #6E7671;
   --kraft: #C49A6C;
-  --border-subtle: #E2E8E5;
-  --border-strong: #CCD6D1;
+  --border-subtle: #DED6C6;
+  --border-strong: #C9BFA9;
 
   /* ── Typography ── */
   --font-sans: var(--font-inter), "Inter", sans-serif;
   --font-display: var(--font-space), "Space Grotesk", sans-serif;
-  --font-mono: var(--font-mono-var), "Space Mono", monospace;
+  --font-mono: var(--font-mono-var), "IBM Plex Sans", sans-serif;
 
   /* ── Spacing rhythm ── */
-  --section-pad: clamp(80px, 9vw, 128px);
+  --section-pad: clamp(76px, 8.5vw, 120px);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -74,7 +76,7 @@
   html {
     scroll-behavior: smooth;
     scrollbar-width: thin;
-    scrollbar-color: rgba(0, 153, 68, 0.35) var(--bg-secondary);
+    scrollbar-color: rgba(0, 153, 68, 0.4) var(--bg-secondary);
   }
 
   body {
@@ -84,7 +86,7 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
   ::selection {
@@ -94,7 +96,12 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -105,12 +112,12 @@
   background: var(--bg-secondary);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 153, 68, 0.35);
+  background: rgba(0, 153, 68, 0.4);
   border-radius: 9999px;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   CORPORATE UI COMPONENTS
+   CORPORATE UI COMPONENTS — ELEVATED & EDITORIAL
    ═══════════════════════════════════════════════════════════════════════ */
 .section-label {
   display: inline-flex;
@@ -119,16 +126,16 @@
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--green-dark);
   margin-bottom: 14px;
 }
 
 .section-label::before {
   content: "";
-  width: 22px;
-  height: 2px;
+  width: 24px;
+  height: 2.5px;
   background: var(--green);
   border-radius: 2px;
   flex-shrink: 0;
@@ -142,6 +149,22 @@
   background: #6EE7A0;
 }
 
+.section-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.editorial-lead {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--slate);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -152,20 +175,22 @@
   background: var(--green);
   color: #FFFFFF;
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   border: 1px solid var(--green);
   text-decoration: none;
   cursor: pointer;
+  box-shadow: 0 10px 22px -8px rgba(0, 153, 68, 0.45);
   transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
 }
 
 .btn-primary:hover {
   background: var(--green-dark);
   border-color: var(--green-dark);
-  box-shadow: 0 10px 24px -6px rgba(0, 153, 68, 0.40);
-  transform: translateY(-1px);
+  box-shadow: 0 16px 30px -8px rgba(0, 153, 68, 0.55);
+  transform: translateY(-2px);
 }
 
 .btn-outline {
@@ -175,46 +200,69 @@
   gap: 10px;
   padding: 13px 26px;
   border-radius: 9999px;
-  background: transparent;
+  background: var(--bg-card);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   border: 1px solid var(--border-strong);
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  box-shadow: 0 6px 16px -8px rgba(29, 34, 32, 0.14);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
 }
 
 .btn-outline:hover {
   background: var(--green-mint);
   border-color: var(--green);
   color: var(--green-dark);
+  transform: translateY(-1px);
 }
 
 .btn-outline--light {
   color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.30);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
 }
 
 .btn-outline--light:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.65);
   color: #FFFFFF;
 }
 
+/* Elevated Layered Card */
 .corporate-card {
-  background: var(--bg-secondary);
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 24px;
+  box-shadow:
+    0 18px 40px -16px rgba(29, 34, 32, 0.14),
+    0 6px 16px -6px rgba(29, 34, 32, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, background 0.3s ease;
 }
 
 .corporate-card:hover {
-  border-color: rgba(0, 153, 68, 0.35);
-  box-shadow: 0 18px 40px -16px rgba(11, 43, 28, 0.12);
-  transform: translateY(-3px);
+  border-color: rgba(0, 153, 68, 0.45);
+  box-shadow:
+    0 28px 56px -16px rgba(11, 43, 28, 0.22),
+    0 12px 24px -8px rgba(0, 153, 68, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transform: translateY(-5px);
+}
+
+.elevated-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  box-shadow:
+    0 20px 44px -18px rgba(29, 34, 32, 0.14),
+    0 6px 18px -6px rgba(29, 34, 32, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .form-input {
@@ -237,13 +285,15 @@
 .form-input:focus {
   border-color: var(--green);
   background: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(0, 153, 68, 0.12);
+  box-shadow: 0 0 0 3px rgba(0, 153, 68, 0.14);
 }
 
 .form-label {
   display: block;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ink);
   margin-bottom: 8px;
 }

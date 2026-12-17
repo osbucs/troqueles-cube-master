@@ -34,7 +34,7 @@ export default function TechnicalDivider({
           y1="14"
           x2="1360"
           y2="14"
-          stroke={isDark ? "rgba(255,255,255,0.12)" : "#E2E8E5"}
+          stroke={isDark ? "rgba(255,255,255,0.12)" : "#DED6C6"}
           strokeWidth="1"
         />
 
@@ -53,7 +53,7 @@ export default function TechnicalDivider({
             y1="11"
             x2={x}
             y2="17"
-            stroke={isDark ? "rgba(255,255,255,0.16)" : "#CCD6D1"}
+            stroke={isDark ? "rgba(255,255,255,0.16)" : "#C9BFA9"}
             strokeWidth="1"
           />
         ))}
@@ -71,7 +71,7 @@ export default function TechnicalDivider({
           y="16.5"
           textAnchor="middle"
           fontSize="7"
-          fontFamily="'Space Mono', monospace"
+          fontFamily="var(--font-mono)"
           letterSpacing="0.18em"
           fill={isDark ? "#6EE7A0" : "#0A873E"}
           fillOpacity="0.85"
@@ -83,7 +83,7 @@ export default function TechnicalDivider({
           x="20"
           y="10"
           fontSize="6"
-          fontFamily="'Space Mono', monospace"
+          fontFamily="var(--font-mono)"
           letterSpacing="0.12em"
           fill={isDark ? "rgba(255,255,255,0.35)" : "#75807A"}
         >
@@ -95,7 +95,7 @@ export default function TechnicalDivider({
           y="10"
           textAnchor="end"
           fontSize="6"
-          fontFamily="'Space Mono', monospace"
+          fontFamily="var(--font-mono)"
           letterSpacing="0.08em"
           fill={isDark ? "rgba(255,255,255,0.35)" : "#75807A"}
         >
