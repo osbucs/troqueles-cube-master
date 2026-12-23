@@ -735,7 +735,7 @@ function ExplodedDieAssembly({
   });
 
   return (
-    <group ref={exportRootRef} name="Troquel_Plano_Exploded_Assembly" position={[0, -0.45, 0]}>
+    <group ref={exportRootRef} name="Troquel_Plano_Exploded_Assembly" position={[0, -0.48, 0]}>
       {/* Capa 1: Base fija en Z = 0 */}
       <WoodBoardLayer />
 
@@ -807,7 +807,7 @@ export default function TroquelScene({
 
   return (
     <Canvas
-      camera={{ position: [4.8, 4.35, 5.5], fov: 35 }}
+      camera={{ position: [5.5, 4.9, 6.5], fov: 36 }}
       dpr={[1, 1.5]}
       gl={{
         antialias: true,
@@ -845,7 +845,7 @@ export default function TroquelScene({
           exportRootRef={exportRootRef}
         />
         <ContactShadows
-          position={[0, -0.63, 0]}
+          position={[0, -0.66, 0]}
           opacity={0.28}
           scale={11}
           blur={2.2}
@@ -856,13 +856,13 @@ export default function TroquelScene({
 
       {/* Vista 3/4 isométrica con órbita suave limitada, zoom y paneo */}
       <OrbitControls
-        target={[0, 0.55, 0]}
+        target={[0, 0.68, 0]}
         enableDamping
         dampingFactor={0.07}
         enablePan
         enableZoom
-        minDistance={4.8}
-        maxDistance={12}
+        minDistance={5.2}
+        maxDistance={13}
         minPolarAngle={Math.PI / 6}
         maxPolarAngle={Math.PI / 2.25}
         minAzimuthAngle={-Math.PI / 2.2}

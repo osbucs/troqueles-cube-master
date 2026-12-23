@@ -357,3 +357,47 @@
 .products-tabs::-webkit-scrollbar {
   display: none;
 }
+
+@keyframes marker-bounce-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-48px) scale(0.85);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.04);
+  }
+  75% {
+    transform: translateY(-5px) scale(0.98);
+  }
+  90% {
+    transform: translateY(2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.marker-bounce-active {
+  animation: marker-bounce-drop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* MapLibre Corporate Attribution & Controls */
+.maplibregl-ctrl-attrib {
+  font-family: var(--font-sans) !important;
+  font-size: 11px !important;
+  background: rgba(255, 253, 249, 0.9) !important;
+  color: #4f5853 !important;
+  border-radius: 9999px !important;
+  padding: 3px 10px !important;
+  margin: 0 12px 12px 0 !important;
+  border: 1px solid #ded6c6 !important;
+}
+
+.maplibregl-ctrl-group {
+  border-radius: 14px !important;
+  border: 1px solid #ded6c6 !important;
+  box-shadow: 0 10px 24px -10px rgba(29, 34, 32, 0.2) !important;
+  overflow: hidden;
+}

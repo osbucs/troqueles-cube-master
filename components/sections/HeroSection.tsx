@@ -21,12 +21,6 @@ const TroquelScene = dynamic(() => import("@/components/TroquelScene"), {
   ),
 });
 
-const HERO_METRICS = [
-  { value: "±0.03 mm", label: "Tolerancia" },
-  { value: "48 h", label: "Entrega" },
-  { value: "100% Nacional", label: "Fabricación" },
-];
-
 const LAYER_STAGES = [
   { id: 0, target: 0, label: "01 Base Madera", zLabel: "Z = 0" },
   { id: 1, target: 0.45, label: "02 Flejes Acero", zLabel: "Z = +150" },
@@ -231,7 +225,7 @@ export default function HeroSection() {
 
               {/* Neutral Studio 3D Canvas (matching reference studio grid) */}
               <div
-                className="relative h-[360px] sm:h-[420px] lg:h-[440px] w-full bg-[#F4EFE6]"
+                className="relative h-[400px] sm:h-[460px] lg:h-[500px] w-full bg-[#F4EFE6]"
                 style={{
                   backgroundImage:
                     "linear-gradient(rgba(11,43,28,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(11,43,28,0.05) 1px, transparent 1px)",
@@ -304,20 +298,6 @@ export default function HeroSection() {
                     {Math.round(progress * 100)}%
                   </span>
                 </div>
-              </div>
-
-              {/* 3 Key Metrics at the base */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/12 bg-[#0B2B1C] text-white border-t border-[#E2E8E5]">
-                {HERO_METRICS.map((metric) => (
-                  <div key={metric.label} className="px-5 py-3.5 text-center sm:text-left">
-                    <div className="text-lg font-bold text-white tracking-tight font-display">
-                      {metric.value}
-                    </div>
-                    <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6EE7A0] mt-0.5">
-                      {metric.label}
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
           </motion.div>

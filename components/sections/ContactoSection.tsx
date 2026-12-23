@@ -1,7 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
+
+const CorporateMap = dynamic(() => import("@/components/CorporateMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-[460px] sm:h-[520px] lg:h-[560px] rounded-3xl border border-[#DED6C6] bg-[#F4F7F6] flex items-center justify-center">
+      <div className="flex flex-col items-center gap-3">
+        <span
+          className="w-8 h-8 rounded-full border-2 border-[#009944]/25 border-t-[#009944]"
+          style={{ animation: "spin-slow 1s linear infinite" }}
+        />
+        <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#4F5853]">
+          Cargando mapa interactivo...
+        </span>
+      </div>
+    </div>
+  ),
+});
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -361,26 +379,34 @@ export default function ContactoSection() {
               </div>
             </div>
 
-            <a
-              href="https://maps.google.com/?q=Poligono+Industrial+Llano+Mazuelos+Alcala+la+Real"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-2xl bg-[#E6F4EC] border border-[#009944]/30 hover:border-[#009944] p-5 flex items-center justify-between gap-4 shadow-[0_10px_24px_-12px_rgba(0,153,68,0.28)] transition-all hover:-translate-y-0.5 no-underline"
-            >
+            <div className="rounded-2xl bg-[#E6F4EC] border border-[#009944]/25 p-5 flex items-center justify-between gap-4">
               <div>
                 <div className="text-sm font-extrabold uppercase text-[#0A873E] mb-0.5">
-                  VER UBICACIÓN EN GOOGLE MAPS
+                  SEDE INDUSTRIAL VERIFICADA
                 </div>
                 <div className="text-xs font-mono text-[#4F5853]">
-                  P.I. Llano Mazuelos · Alcalá la Real
+                  37.44934° N · 3.88025° O · Alcalá la Real
                 </div>
               </div>
-              <span className="w-9 h-9 rounded-full bg-[#009944] text-white flex items-center justify-center shrink-0 shadow-sm">
-                →
-              </span>
-            </a>
+              <a
+                href="#mapa-ubicacion"
+                className="w-9 h-9 rounded-full bg-[#009944] text-white flex items-center justify-center shrink-0 shadow-sm no-underline hover:bg-[#0A873E] transition-colors"
+                aria-label="Ir al mapa interactivo"
+              >
+                ↓
+              </a>
+            </div>
           </motion.div>
         </div>
+
+        {/* Full-Width Interactive Corporate Map */}
+        <motion.div
+          id="mapa-ubicacion"
+          {...fadeUp(0.18)}
+          className="mt-10"
+        >
+          <CorporateMap />
+        </motion.div>
       </div>
     </section>
   );

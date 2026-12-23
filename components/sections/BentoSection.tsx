@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const fadeUp = (delay = 0) => ({
@@ -9,90 +10,105 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
 });
 
-const FlejeInsertSVG = () => (
-  <svg
-    width="132"
-    height="54"
-    viewBox="0 0 132 54"
-    fill="none"
-    aria-hidden
-    className="block mb-5"
-  >
-    <rect
-      x="0"
-      y="15"
-      width="120"
-      height="24"
-      rx="4"
-      fill="rgba(196, 154, 108, 0.24)"
-      stroke="#C49A6C"
-      strokeWidth="1"
-    />
-    <line x1="0" y1="21" x2="120" y2="21" stroke="rgba(196, 154, 108, 0.4)" strokeWidth="0.6" />
-    <line x1="0" y1="27" x2="120" y2="27" stroke="rgba(196, 154, 108, 0.4)" strokeWidth="0.6" />
-    <line x1="0" y1="33" x2="120" y2="33" stroke="rgba(196, 154, 108, 0.4)" strokeWidth="0.6" />
-
-    <rect x="18" y="23" width="84" height="8" rx="1" fill="#1D2220" stroke="#009944" strokeWidth="0.7" />
-
-    <g style={{ animation: "fleje-slide 2.8s cubic-bezier(0.16,1,0.3,1) infinite" }}>
-      <rect x="56" y="24" width="68" height="6" fill="#94A3B8" stroke="#475569" strokeWidth="0.8" />
-      {[0, 8, 16, 24, 32, 40, 48, 56].map((x) => (
-        <line key={x} x1={58 + x} y1="24" x2={58 + x} y2="21" stroke="#475569" strokeWidth="0.9" />
-      ))}
-      <rect x="56" y="24" width="68" height="1.2" fill="#FFFFFF" />
-    </g>
-
-    <line x1="102" y1="18" x2="102" y2="36" stroke="#009944" strokeWidth="1" strokeDasharray="2 2" />
-    <text x="105" y="19" fontSize="6" fill="#0A873E" fontFamily="var(--font-mono)" fontWeight="700">
-      STOP
-    </text>
-  </svg>
-);
-
 const FlejeIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden>
-    <rect x="2" y="9" width="18" height="4.5" rx="1" stroke="#009944" strokeWidth="1.5" />
-    <line x1="6" y1="9" x2="6" y2="13.5" stroke="#009944" strokeWidth="1" />
-    <line x1="11" y1="9" x2="11" y2="13.5" stroke="#009944" strokeWidth="1" />
-    <line x1="16" y1="9" x2="16" y2="13.5" stroke="#009944" strokeWidth="1" />
+  <svg width="20" height="20" viewBox="0 0 22 22" fill="none" aria-hidden>
+    <rect x="2" y="9" width="18" height="4.5" rx="1" stroke="#009944" strokeWidth="1.6" />
+    <line x1="6" y1="9" x2="6" y2="13.5" stroke="#009944" strokeWidth="1.1" />
+    <line x1="11" y1="9" x2="11" y2="13.5" stroke="#009944" strokeWidth="1.1" />
+    <line x1="16" y1="9" x2="16" y2="13.5" stroke="#009944" strokeWidth="1.1" />
   </svg>
 );
 
 const MaderaIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden>
-    <rect x="2" y="4" width="18" height="14" rx="2" stroke="#009944" strokeWidth="1.5" />
-    <line x1="2" y1="8.5" x2="20" y2="8.5" stroke="#C49A6C" strokeWidth="1.2" />
-    <line x1="2" y1="13" x2="20" y2="13" stroke="#C49A6C" strokeWidth="1.2" />
+  <svg width="20" height="20" viewBox="0 0 22 22" fill="none" aria-hidden>
+    <rect x="2" y="4" width="18" height="14" rx="2" stroke="#009944" strokeWidth="1.6" />
+    <line x1="2" y1="8.5" x2="20" y2="8.5" stroke="#009944" strokeWidth="1.1" />
+    <line x1="2" y1="13" x2="20" y2="13" stroke="#009944" strokeWidth="1.1" />
   </svg>
 );
 
 const GomaIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden>
-    <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#009944" strokeWidth="1.5" />
-    <rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#009944" strokeWidth="1.5" />
-    <rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#009944" strokeWidth="1.5" />
-    <rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#009944" strokeWidth="1.5" />
+  <svg width="20" height="20" viewBox="0 0 22 22" fill="none" aria-hidden>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#009944" strokeWidth="1.6" />
+    <rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#009944" strokeWidth="1.6" />
+    <rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#009944" strokeWidth="1.6" />
+    <rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#009944" strokeWidth="1.6" />
   </svg>
 );
 
-const ArrowCircle = () => (
-  <span className="w-10 h-10 rounded-full bg-[#FAF7F1] border border-[#DED6C6] group-hover:bg-[#009944] group-hover:border-[#009944] group-hover:text-white text-[#1D2220] flex items-center justify-center transition-colors shrink-0 shadow-xs">
-    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden>
-      <path
-        d="M3 7.5h9M8 4l3.5 3.5L8 11"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  </span>
-);
+interface PillarCard {
+  id: string;
+  badge: string;
+  image: string;
+  imageAlt: string;
+  icon: React.ReactNode;
+  title: string;
+  subtitle: string;
+  description?: string;
+  specs: { label: string; value: string }[];
+  ctaText: string;
+}
+
+const PILLAR_CARDS: PillarCard[] = [
+  {
+    id: "flejes",
+    badge: "MAT-01 · 72 HRC",
+    image: "/catalogo/flejes-acero.jpg",
+    imageAlt: "Flejes de acero endurecido de corte, hendido y perforado",
+    icon: <FlejeIcon />,
+    title: "FLEJES DE ACERO ENDURECIDO",
+    subtitle: "CORTE · HENDIDO · PERFORADO",
+    specs: [
+      { label: "TIPO DE CORTE", value: "Recto · Bisel · Microbisel" },
+      { label: "ALTURA ESTÁNDAR", value: "23,8 mm" },
+      { label: "FILO", value: "Endurecido · Doble filo (72 HRC)" },
+      { label: "PERFIL", value: "Corte-Hendido · Ondulado" },
+      { label: "MATERIAL", value: "Acero de alta resistencia" },
+    ],
+    ctaText: "Explorar perfiles de corte",
+  },
+  {
+    id: "abedul",
+    badge: "MAT-03 · FSC CERTIFIED",
+    image: "/catalogo/madera-abedul.jpg",
+    imageAlt: "Base de madera de abedul multicapa certificada FSC con ranuras láser",
+    icon: <MaderaIcon />,
+    title: "BASES DE MADERA DE ABEDUL",
+    subtitle: "ABEDUL CERTIFICADO MULTICAPA",
+    description:
+      "Madera de abedul certificada FSC de alta densidad multicapa para máxima estabilidad dimensional, resistencia a la presión y ranurado láser CNC de ±0.03 mm.",
+    specs: [
+      { label: "GROSOR", value: "10 · 15 · 18 mm" },
+      { label: "FORMATO", value: "700×1000 · 900×1200 mm" },
+      { label: "CALIDAD", value: "Certificado FSC · Multicapa" },
+      { label: "CAPAS", value: "5 · 7 · 9 capas" },
+    ],
+    ctaText: "Ver formatos y espesores",
+  },
+  {
+    id: "gomas",
+    badge: "MAT-02 · SHORE A",
+    image: "/catalogo/gomas-expulsion.jpg",
+    imageAlt: "Gomas y espumas técnicas de expulsión para troqueles planos",
+    icon: <GomaIcon />,
+    title: "GOMAS DE EXPULSIÓN TÉCNICA",
+    subtitle: "RETAL Y ACOMPAÑAMIENTO DE FLEJE",
+    description:
+      "Gomas técnicas de recuperación rápida diseñadas para garantizar la expulsión limpia del retal y proteger el filo durante cada ciclo de troquelado plano.",
+    specs: [
+      { label: "FUNCIÓN", value: "Retal · Acompañamiento" },
+      { label: "DUREZA", value: "40–70 Shore A" },
+      { label: "PERFIL", value: "Rect. · Bisel · Especial" },
+      { label: "ACABADO", value: "Rojo estándar · Negro premium" },
+    ],
+    ctaText: "Consultar durezas Shore A",
+  },
+];
 
 function SpecRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 py-2.5 border-b border-[#EAE3D5] last:border-b-0">
-      <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#4F5853]">
+    <div className="flex items-baseline justify-between gap-4 py-2.5 border-b border-[#E5DEC9] last:border-b-0">
+      <span className="text-[10.5px] font-mono uppercase tracking-[0.08em] text-[#4F5853] font-semibold shrink-0">
         {label}
       </span>
       <span className="text-xs font-bold text-[#1D2220] text-right">
@@ -113,10 +129,13 @@ export default function BentoSection() {
         {/* Asymmetric 2-column header */}
         <motion.div
           {...fadeUp(0)}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-14"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12"
         >
           <div className="lg:col-span-7">
-            <div className="section-label">Catálogo Industrial</div>
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#E6F4EC] border border-[#009944]/20 font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-[#0A873E] mb-4">
+              <span className="w-3.5 h-[2px] bg-[#009944] rounded-full" />
+              CATÁLOGO INDUSTRIAL
+            </div>
             <h2 className="section-title text-3xl sm:text-4xl lg:text-[3.1rem] text-[#1D2220]">
               LOS TRES PILARES{" "}
               <span className="text-[#009944] block sm:inline">DEL TROQUEL</span>
@@ -131,139 +150,78 @@ export default function BentoSection() {
           </div>
         </motion.div>
 
-        {/* Three elevated cards on cream canvas */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 mb-12">
-          {/* Pillar 1: Flejes de Acero Endurecido */}
-          <motion.a
-            href="#productos"
-            {...fadeUp(0.05)}
-            className="group corporate-card p-8 flex flex-col justify-between no-underline"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-3 mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-[#E6F4EC] border border-[#009944]/20 flex items-center justify-center shadow-xs">
-                  <FlejeIcon />
+        {/* Three Studio Visual Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 mb-12 items-stretch">
+          {PILLAR_CARDS.map((card, i) => (
+            <motion.a
+              key={card.id}
+              href="#productos"
+              {...fadeUp(0.05 + i * 0.07)}
+              className="group corporate-card overflow-hidden flex flex-col justify-between no-underline bg-[#FFFDF9]"
+            >
+              {/* Top Studio Visual + Floating Overlay Badges */}
+              <div>
+                <div className="relative w-full aspect-[16/10] bg-[#F7F4EE] overflow-hidden">
+                  <Image
+                    src={card.image}
+                    alt={card.imageAlt}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    priority={i === 0}
+                  />
+                  {/* Soft bottom gradient fade into card body */}
+                  <div
+                    aria-hidden
+                    className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#FFFDF9] via-[#FFFDF9]/70 to-transparent"
+                  />
+
+                  {/* Top-left circular icon badge */}
+                  <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-[#E6F4EC]/95 border border-[#009944]/25 backdrop-blur-xs flex items-center justify-center shadow-sm">
+                    {card.icon}
+                  </div>
+
+                  {/* Top-right technical code pill */}
+                  <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#FFFDF9]/95 border border-[#DED6C6] backdrop-blur-xs font-mono text-[10.5px] font-bold tracking-[0.06em] text-[#1D2220] shadow-xs">
+                    {card.badge}
+                  </div>
                 </div>
-                <span className="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-[#FAF7F1] border border-[#DED6C6] text-[#0A873E]">
-                  MAT-01 · 72 HRC
-                </span>
-              </div>
 
-              <h3 className="text-xl font-extrabold uppercase tracking-[-0.015em] text-[#1D2220] mb-2">
-                FLEJES DE ACERO ENDURECIDO
-              </h3>
-              <p className="text-xs font-mono uppercase tracking-[0.12em] font-bold text-[#009944] mb-5">
-                Corte · Hendido · Perforado
-              </p>
+                {/* Card Copy */}
+                <div className="px-6 sm:px-7 pt-2 pb-5">
+                  <h3 className="text-lg sm:text-[1.18rem] font-extrabold uppercase tracking-[-0.015em] text-[#1D2220] mb-1 leading-snug">
+                    {card.title}
+                  </h3>
+                  <p className="text-[11px] font-mono uppercase tracking-[0.12em] font-bold text-[#009944] mb-4">
+                    {card.subtitle}
+                  </p>
 
-              <FlejeInsertSVG />
-
-              <div className="mb-6 bg-[#FAF7F1] rounded-2xl px-4 py-2 border border-[#EAE3D5]">
-                <SpecRow label="Tipo de corte" value="Recto · Bisel · Microbisel" />
-                <SpecRow label="Altura std." value="23.8 mm" />
-                <SpecRow label="Filo" value="Endurecido · Doble filo (72 HRC)" />
-                <SpecRow label="Perfil" value="Corte-Hendido · Ondulado" />
-                <SpecRow label="Material" value="Acero alta resistencia" />
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-[#EAE3D5] flex items-center justify-between gap-4">
-              <span className="text-xs text-[#4F5853] font-medium leading-snug">
-                Gran variedad de dientes según calidad del cartón.
-              </span>
-              <ArrowCircle />
-            </div>
-          </motion.a>
-
-          {/* Pillar 2: Bases de Madera de Abedul */}
-          <motion.a
-            href="#productos"
-            {...fadeUp(0.12)}
-            className="group corporate-card p-8 flex flex-col justify-between no-underline"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-3 mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-[#E6F4EC] border border-[#009944]/20 flex items-center justify-center shadow-xs">
-                  <MaderaIcon />
+                  {card.description && (
+                    <p className="text-[13px] text-[#4F5853] leading-[1.68] mb-5 text-pretty">
+                      {card.description}
+                    </p>
+                  )}
                 </div>
-                <span className="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-[#FAF7F1] border border-[#DED6C6] text-[#0A873E]">
-                  MAT-03 · FSC
-                </span>
               </div>
 
-              <h3 className="text-xl font-extrabold uppercase tracking-[-0.015em] text-[#1D2220] mb-2">
-                BASES DE MADERA DE ABEDUL
-              </h3>
-              <p className="text-xs font-mono uppercase tracking-[0.12em] font-bold text-[#009944] mb-5">
-                Abedul Certificado Multicapa
-              </p>
-
-              <p className="text-sm text-[#4F5853] leading-[1.7] mb-6 text-pretty">
-                Madera de abedul certificada FSC de alta densidad multicapa para
-                máxima estabilidad dimensional, resistencia a la presión y
-                ranurado láser CNC de ±0.03 mm.
-              </p>
-
-              <div className="mb-6 bg-[#FAF7F1] rounded-2xl px-4 py-2 border border-[#EAE3D5]">
-                <SpecRow label="Grosor" value="10 · 15 · 18 mm" />
-                <SpecRow label="Formato" value="700×1000 · 900×1200 mm" />
-                <SpecRow label="Calidad" value="Certificado FSC · Multicapa" />
-                <SpecRow label="Capas" value="5 · 7 · 9 capas" />
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-[#EAE3D5] flex items-center justify-between gap-4">
-              <span className="text-xs text-[#4F5853] font-medium leading-snug">
-                Estabilidad térmica y durabilidad continua.
-              </span>
-              <ArrowCircle />
-            </div>
-          </motion.a>
-
-          {/* Pillar 3: Gomas de Expulsión Técnica */}
-          <motion.a
-            href="#productos"
-            {...fadeUp(0.18)}
-            className="group corporate-card p-8 flex flex-col justify-between no-underline"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-3 mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-[#E6F4EC] border border-[#009944]/20 flex items-center justify-center shadow-xs">
-                  <GomaIcon />
+              {/* Bottom Inset Spec Table + Action Footer */}
+              <div className="px-6 sm:px-7 pb-6">
+                <div className="rounded-2xl bg-[#F7F4EE] border border-[#DED6C6] overflow-hidden">
+                  <div className="px-4 py-1.5">
+                    {card.specs.map((spec) => (
+                      <SpecRow key={spec.label} label={spec.label} value={spec.value} />
+                    ))}
+                  </div>
+                  <div className="px-4 py-3 bg-[#EFE9DC]/65 border-t border-[#DED6C6] flex items-center justify-between text-xs font-bold text-[#0A873E] group-hover:bg-[#E6F4EC] transition-colors">
+                    <span>{card.ctaText}</span>
+                    <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden>
+                      →
+                    </span>
+                  </div>
                 </div>
-                <span className="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-[#FAF7F1] border border-[#DED6C6] text-[#0A873E]">
-                  MAT-02 · SHORE A
-                </span>
               </div>
-
-              <h3 className="text-xl font-extrabold uppercase tracking-[-0.015em] text-[#1D2220] mb-2">
-                GOMAS DE EXPULSIÓN TÉCNICA
-              </h3>
-              <p className="text-xs font-mono uppercase tracking-[0.12em] font-bold text-[#009944] mb-5">
-                Retal y Acompañamiento de Fleje
-              </p>
-
-              <p className="text-sm text-[#4F5853] leading-[1.7] mb-6 text-pretty">
-                Gomas técnicas de recuperación rápida diseñadas para garantizar
-                la expulsión limpia del retal y proteger el filo durante cada
-                ciclo de troquelado plano.
-              </p>
-
-              <div className="mb-6 bg-[#FAF7F1] rounded-2xl px-4 py-2 border border-[#EAE3D5]">
-                <SpecRow label="Función" value="Retal · Acompañamiento" />
-                <SpecRow label="Dureza" value="40–70 Shore A" />
-                <SpecRow label="Perfil" value="Rect. · Bisel · Especial" />
-                <SpecRow label="Acabado" value="Rojo std. · Negro premium" />
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-[#EAE3D5] flex items-center justify-between gap-4">
-              <span className="text-xs text-[#4F5853] font-medium leading-snug">
-                Limpieza perfecta en tirajes de alta cadencia.
-              </span>
-              <ArrowCircle />
-            </div>
-          </motion.a>
+            </motion.a>
+          ))}
         </div>
 
         {/* Summary & Quick Contact B2B Strip */}
